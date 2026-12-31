@@ -330,13 +330,18 @@
           <label>Your name<input name="name" placeholder="Rahul Sharma" autocomplete="name"></label>
           <label>Phone<input name="phone" placeholder="98765 43210" inputmode="tel" autocomplete="tel"></label>
         </div>
+        <div class="row2">
+          <label>Company (optional)<input name="company" placeholder="Company name" autocomplete="organization"></label>
+          <label>Computers (optional)<input name="count" placeholder="How many?" inputmode="numeric"></label>
+        </div>
         <label>What do you need?
-          <select name="need"><option>Managed IT / AMC</option><option>CCTV installation</option><option>Networking</option><option>Hardware support or upgrade</option><option>Buy a laptop or desktop</option><option>Something else</option></select>
+          <select name="need"><option>Managed IT / AMC</option><option>CCTV installation</option><option>Networking</option><option>Hardware support or upgrade</option><option>Buy a laptop or desktop</option><option>Accessories</option><option>Something else</option></select>
         </label>
-        <label>Details (optional)<textarea name="msg" rows="3" placeholder="Number of systems, location, timeline"></textarea></label>
+        <label>Details (optional)<textarea name="msg" rows="3" placeholder="Your area and when you need it"></textarea></label>
         <p class="err" id="err">Add your name and phone number first.</p>
         <button class="btn btn-primary" type="submit">Send on WhatsApp</button>
-        <p class="note">Opens WhatsApp with your message ready to send.</p>
+        <button class="btn btn-ghost" type="button" id="byEmail">Send by email</button>
+        <p class="note">Your message opens ready to send. You only tap Send.</p>
       </form>
     </div>
   </div>
@@ -363,7 +368,7 @@
 </footer>
 
 <div class="callbar" role="navigation" aria-label="Quick contact"><a href="tel:+918929235937"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a><a class="wa" href="https://wa.me/918929235937" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>WhatsApp</a></div>
-<script src="js/main.js?v=5" defer></script>
+<script src="js/main.js?v=6" defer></script>
 <script src="js/analytics.js?v=1" defer></script>
 </body>
 </html>

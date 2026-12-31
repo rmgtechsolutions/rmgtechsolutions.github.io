@@ -43,12 +43,19 @@ document.querySelectorAll('.drawer a').forEach(a=>a.addEventListener('click',()=
 const f=document.getElementById('enquiry'),err=document.getElementById('err');
 if(f){
   f.addEventListener('input',()=>err.style.display='none');
+  const message=()=>{
+    const d=new FormData(f),v=k=>(d.get(k)||'').trim();
+    if(!v('name')||!v('phone')){err.style.display='block';return ''}
+    return ['Hello RMG Tech Solutions,','Name: '+v('name'),'Phone: '+v('phone'),v('company')&&'Company: '+v('company'),v('count')&&'Computers: '+v('count'),'I need: '+v('need'),v('msg')&&'Details: '+v('msg')].filter(Boolean).join('\n');
+  };
   f.addEventListener('submit',e=>{
     e.preventDefault();
-    const d=new FormData(f),name=d.get('name').trim(),phone=d.get('phone').trim();
-    if(!name||!phone){err.style.display='block';return}
-    const text=`Hello RMG Tech Solutions, I'm ${name} (${phone}). I need: ${d.get('need')}. ${d.get('msg').trim()}`;
-    window.open('https://wa.me/918929235937?text='+encodeURIComponent(text),'_blank','noopener');
+    const text=message();
+    if(text)window.open('https://wa.me/918929235937?text='+encodeURIComponent(text),'_blank','noopener');
+  });
+  document.getElementById('byEmail').addEventListener('click',()=>{
+    const text=message();
+    if(text)location.href='mailto:info@rmgtechsolutions.in?subject='+encodeURIComponent('Enquiry from website')+'&body='+encodeURIComponent(text.replace(/\n/g,'\r\n'));
   });
 }
 
